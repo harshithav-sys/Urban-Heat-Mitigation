@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Urban Heat Island Mitigation AI Platform</title>
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌿 Urban Heat Island Mitigation Analyzer</h2>
+
+    <form method="POST">
+        <label><b>Enter Climate Report / Urban Heat Data:</b></label><br><br>
+        <textarea name="text" rows="10" placeholder="Paste article, research data, or environmental report here..."></textarea>
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if summary %}
+
+        <hr>
+
+        <h3>📌 Summary</h3>
+        <p>{{ summary }}</p>
+
+        <h3>🌍 Identified Topics</h3>
+        <ul>
+        {% for topic in topics %}
+            <li>{{ topic | join(', ') }}</li>
+        {% endfor %}
+        </ul>
+
+        <h3>🌍 Green recommendation</h3>
+        {% if recommendations %}
+        <ul>
+        {% for r in recommendations %}
+        <li>{{ r }}</li>
+        {% endfor %}
+        </ul>
+        {% else %}
+        <p>No recommendations available.</p>
+        {% endif %}
+        <h3>🌳 Word Cloud Visualization</h3>
+        <img src="{{ wordcloud }}" alt="Word Cloud">
+
+        <h3>📊 Sentiment Analysis</h3>
+        <img src="{{ sentiment_chart }}" alt="Sentiment Chart">
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
